@@ -2,7 +2,7 @@
   "links": {
     "absenceForm": "https://forms.gle/ejqB4HDKEWJ7C3HJ6",
     "consumableRequestForm": "https://forms.gle/dD4qGrxmkNkLgckb7",
-    "raidAssignments": "https://docs.google.com/spreadsheets/d/1XIXxlWjDxnQda-dkFzVJGoGlSH2dyd5b6w7OWbtwhLY",
+    "raidAssignments": "https://docs.google.com/spreadsheets/d/1cOZlobj2bhnnjHUIZLXSrbyvdD8bW7TdayUkm20LSgk",
     "thatsMyBis": "https://thatsmybis.com/",
     "wowSims": "https://www.wowsims.com/mop/"
   },
@@ -12,7 +12,7 @@
       "color": 5814783
     },
     {
-      "description": "## Important links and documents:\n<#1549097004649418852> - WeakAuras and other things related to raiding.\n\n\n[**Absence form**](<{{absenceForm}}>) - Use this to give us a heads up if you can't make it to any of the raids in the future. Please try to give us notice in advance so we can plan ahead. \n~~[**Consumable request form**](<{{consumableRequestForm}}>) - You can request food, flasks, potions and enchants by using this form.~~ WIP \n~~[**Raid assignments**](<{{raidAssignments}}>) - This spreadsheet serves as the guild assignment panel. You can see what jobs you are required to do, general positions in the raids and other useful information.~~WIP \n\n[**Thatsmybis**](<{{thatsMyBis}}>) - Please log in with Discord and join Drumroll on TMB. After joining, make sure you create your character. Once you have a character in the guild, please make a wishlist with your BiS items and provide useful information such as upgrade values (use [wowsims](<{{wowSims}}>)) about certain pieces in notes. This helps us determine loot priorities and track loot in general. \n\n\n\n\n\n",
+      "description": "## Important links and documents:\n<#1549097004649418852> - WeakAuras and other things related to raiding.\n\n\n[**Absence form**](<{{absenceForm}}>) - Use this to give us a heads up if you can't make it to any of the raids in the future. Please try to give us notice in advance so we can plan ahead. \n[**Raid assignments**](<{{raidAssignments}}>) - This spreadsheet serves as the guild assignment panel. You can see what jobs you are required to do, general positions in the raids and other useful information. \n\n[**Thatsmybis**](<{{thatsMyBis}}>) - Please log in with Discord and join Drumroll on TMB. After joining, make sure you create your character. Once you have a character in the guild, please make a wishlist with your BiS items and provide useful information such as upgrade values (use [wowsims](<{{wowSims}}>)) about certain pieces in notes. This helps us determine loot priorities and track loot in general. \n\n\n\n\n\n",
       "color": 5814783
     }
   ],
