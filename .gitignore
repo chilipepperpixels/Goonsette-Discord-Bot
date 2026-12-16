@@ -9,3 +9,5 @@ raiderHubPosts.json
 *.gif
 loop-analysis/
 .agents/
+guildLinkOverrides.json
+guildLinkOverrides.json.tmp
