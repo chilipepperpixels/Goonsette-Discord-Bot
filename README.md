@@ -27,7 +27,7 @@ Posts only the important links embed.
 
 ### `.edit fieldName <https://new-link>`
 
-Overrides a link for all servers. Set it to the current template URL to clear the override.
+Updates a link in `guildMessage.json`.
 
 Editable fields:
 
@@ -148,9 +148,35 @@ Railway variables go in the Railway dashboard, not in GitHub.
 
 ## Railway Notes
 
-The bot reads embeds, components and default links from the deployed `guildMessage.json`. Mount the Railway volume at `/app/data`. The bot uses `RAILWAY_VOLUME_MOUNT_PATH` to store Discord edits in `guildLinkOverrides.json`. Local runs store overrides beside the template.
+The bot uses Railway volume storage for the live editable `guildMessage.json`.
 
-On first startup, differing links from the old volume copy of `guildMessage.json` become overrides. The original stays untouched. Only fields defined in the current template are active.
+Mount the volume at:
+
+```txt
+/app/data
+```
+
+Railway provides:
+
+```txt
+RAILWAY_VOLUME_MOUNT_PATH
+```
+
+The bot uses that path automatically.
+
+Local dev uses:
+
+```txt
+guildMessage.json
+```
+
+Railway uses:
+
+```txt
+/app/data/guildMessage.json
+```
+
+If the Railway volume file does not exist yet, the bot copies the default `guildMessage.json` into the volume on startup.
 
 ## Discord Permissions
 

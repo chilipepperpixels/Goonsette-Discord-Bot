@@ -32,14 +32,21 @@ const token = process.env.DISCORD_BOT_TOKEN;
 const startedAt = Date.now();
 const fs = require("fs");
 const path = require("path");
+const defaultConfigPath = path.join(__dirname, "guildMessage.json");
 const helpMessagePath = path.join(__dirname, "helpMessage.json");
 const defaultTrackedMessagesPath = path.join(__dirname, "trackedMessages.json");
 const defaultRaiderHubPostsPath = path.join(__dirname, "raiderHubPosts.json");
 
-const { config, updateLink } = require("./guildConfig")(
-  __dirname,
-  process.env.RAILWAY_VOLUME_MOUNT_PATH,
-);
+// Railway uses a persistent volume for live-edited JSON; local runs use the repo file.
+const liveConfigPath = () => {
+  return process.env.RAILWAY_VOLUME_MOUNT_PATH
+    ? path.join(process.env.RAILWAY_VOLUME_MOUNT_PATH, "guildMessage.json")
+    : defaultConfigPath;
+};
+
+const config = () => {
+  return JSON.parse(fs.readFileSync(liveConfigPath(), "utf8"));
+};
 
 const liveTrackedMessagesPath = () => {
   return process.env.RAILWAY_VOLUME_MOUNT_PATH
@@ -204,6 +211,10 @@ const helpMessagePayloads = (includeR34Commands) => {
 
   return payloads;
 };
+
+if (!fs.existsSync(liveConfigPath())) {
+  fs.copyFileSync(defaultConfigPath, liveConfigPath());
+}
 
 if (!token) {
   console.error(
@@ -618,7 +629,7 @@ client.on("messageCreate", async (message) => {
   }
 
   if (command === "edit") {
-    // Lets allowed officers override live links.
+    // Lets allowed officers update live links in guildMessage.json.
     const editableFields = Object.keys(config().links);
     const fieldName = args[0];
     const newUrl = args[1];
@@ -642,7 +653,11 @@ client.on("messageCreate", async (message) => {
       return message.reply("Please give me a valid https link.");
     }
 
-    updateLink(fieldName, newUrl);
+    const guildConfig = config();
+
+    guildConfig.links[fieldName] = newUrl;
+
+    fs.writeFileSync(liveConfigPath(), JSON.stringify(guildConfig, null, 2));
 
     return message.reply(`Updated ${fieldName} link.`);
   }
